@@ -1,0 +1,47 @@
+main > .section.stats-container {
+  margin: 0;
+  background-color: var(--ink-color);
+  color: var(--background-color);
+}
+
+.stats dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+  margin: 0;
+  padding: 36px 0;
+}
+
+.stats dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats dl > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.stats dt {
+  color: #b9c4e6;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.35;
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (width >= 900px) {
+  .stats dl {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .stats dl > div:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
